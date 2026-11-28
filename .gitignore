@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+*.so
+*.dylib
+*.egg-info/
+.pytest_cache/
+.jit_cache/
+.DS_Store
