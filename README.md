@@ -1,6 +1,6 @@
 # tensor-compiler
 
-A `torch.compile` (`Inductor`) + OpenAI Triton / `FlashAttention-2`-style **SSA Graph IR Tensor Compiler, Native C JIT Operator Fusion Engine, and Block-Tiled Attention Kernel Engine** built from scratch in Python, PyTorch, and C99 (`clang -O3`).
+A `torch.compile` (`Inductor`) + OpenAI Triton / `FlashAttention-2`-style SSA Graph IR Tensor Compiler, Native C JIT Operator Fusion Engine, and Block-Tiled Attention Kernel Engine built from scratch in Python, PyTorch, and C99 (`clang -O3`).
 
 ## 15-Day Incremental Engineering Roadmap (Month 6, Days 166–180)
 
