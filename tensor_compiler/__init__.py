@@ -1,3 +1,9 @@
+from tensor_compiler.autotuner import (
+    AutotuneResult,
+    FlashAutotuner,
+    TileConfigTrial,
+    required_sram_bytes,
+)
 from tensor_compiler.codegen_c import (
     CompiledCKernel,
     generate_c99_kernel_source,
@@ -37,6 +43,15 @@ from tensor_compiler.passes import (
     eliminate_dead_code,
     optimize_graph,
 )
+from tensor_compiler.roofline import (
+    APPLE_M3_MAX_FP32_SPEC,
+    H100_BF16_SPEC,
+    HardwareSpec,
+    RooflineReport,
+    analyze_attention_roofline,
+    analyze_rmsnorm_fusion_roofline,
+    evaluate_roofline,
+)
 from tensor_compiler.tiled_gemm import (
     benchmark_tiled_vs_naive_gemm,
     c_naive_matmul,
@@ -50,17 +65,26 @@ from tensor_compiler.tracer import (
 )
 
 __all__ = [
+    "APPLE_M3_MAX_FP32_SPEC",
+    "AutotuneResult",
     "CompiledCKernel",
+    "FlashAutotuner",
     "FlashForwardStats",
     "FusionBenchmarkReport",
+    "H100_BF16_SPEC",
+    "HardwareSpec",
     "IRGraph",
     "IRNode",
     "OpCategory",
     "POINTWISE_OPS",
     "REDUCTION_OPS",
+    "RooflineReport",
     "SymTensor",
     "TensorMeta",
+    "TileConfigTrial",
     "algebraic_simplify",
+    "analyze_attention_roofline",
+    "analyze_rmsnorm_fusion_roofline",
     "benchmark_tiled_vs_naive_gemm",
     "broadcast_shapes",
     "build_fused_residual_rmsnorm",
@@ -71,6 +95,7 @@ __all__ = [
     "eliminate_common_subexpressions",
     "eliminate_dead_code",
     "evaluate_ir_eager",
+    "evaluate_roofline",
     "flash_attention2",
     "flash_attention2_backward",
     "flash_attention2_forward",
@@ -83,5 +108,6 @@ __all__ = [
     "optimize_graph",
     "profile_fused_residual_rmsnorm",
     "profile_fused_swiglu",
+    "required_sram_bytes",
     "trace_function",
 ]
