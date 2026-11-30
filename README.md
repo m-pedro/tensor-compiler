@@ -71,11 +71,11 @@ tensor-compiler/
 
 | Kernel / Execution Mode | Off-Chip HBM Read/Write Volume | Peak Intermediate Memory | Hardware Regime (`H100 bf16`, Ridge `295 FLOPs/B`) |
 | :--- | :--- | :--- | :--- |
-| **Eager `Residual + RMSNorm`** | `9 * N` elements (`7` separate launches) | `O(N)` temporary buffers | **Memory-Bound** (`~5.5 FLOPs/B`) |
-| **Fused `clang -O3` C99 Kernel** | `3 * N` elements (`1` launch, **3.0x+ cut**) | **`0` HBM temporaries** (registers) | **3.3x Higher Attainable TFLOP/s** |
-| **Standard Eager Attention** | `O(B * H * (T*D + T^2))` (`8.59 GB` at `T=8K`) | **`O(B * H * T^2)`** (`S` and `P`) | **Memory-Bound** (`62.0 FLOPs/B`, `207.8 TFLOP/s`) |
-| **`FlashAttention-2` (Tiled)** | `O(B * H * T^2 * D / M_SRAM)` (**`0.56 GB`**, **15x cut**) | **`O(B * H * T)`** (`1D lse` only) | **Compute-Bound** (`475.1 FLOPs/B`, **`989.0 TFLOP/s`**) |
-| **L1-Tiled C99 `ikj` GEMM** | `O(M*N + K*(M*N / B_tile))` | `3 * B^2` inside L1 Data Cache | **Contiguous SIMD Vectorized** |
+| **Eager `Residual + RMSNorm`** | `9 * N` elements (`7` separate launches) | `O(N)` temporary buffers | Memory-Bound (`~5.5 FLOPs/B`) |
+| **Fused `clang -O3` C99 Kernel** | `3 * N` elements (`1` launch, 3.0x+ cut) | `0` HBM temporaries (registers) | 3.3x Higher Attainable TFLOP/s |
+| **Standard Eager Attention** | `O(B * H * (T*D + T^2))` (`8.59 GB` at `T=8K`) | `O(B * H * T^2)` (`S` and `P`) | Memory-Bound (`62.0 FLOPs/B`, `207.8 TFLOP/s`) |
+| **`FlashAttention-2` (Tiled)** | `O(B * H * T^2 * D / M_SRAM)` (`0.56 GB`, 15x cut) | `O(B * H * T)` (`1D lse` only) | Compute-Bound (`475.1 FLOPs/B`, `989.0 TFLOP/s`) |
+| **L1-Tiled C99 `ikj` GEMM** | `O(M*N + K*(M*N / B_tile))` | `3 * B^2` inside L1 Data Cache | Contiguous SIMD Vectorized |
 
 ---
 
